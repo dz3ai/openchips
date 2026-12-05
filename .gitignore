@@ -1,0 +1,24 @@
+# Build artifacts
+obj_dir*/
+sim_build/
+*.o
+*.a
+
+# EDA run intermediates (keep final signoff views + logs)
+serv-librelane/runs/*/tmp/
+serv-librelane/runs/*/[0-9]*-*/
+serv-librelane/runs/*/final/odb/
+serv-librelane/runs/*/final/def/
+serv-librelane/runs/*/final/mag/
+serv-librelane/runs/*/final/mag_gds/
+serv-librelane/runs/*/final/pnl/
+
+# Logs / scratch
+nohup.out
+*.log.tmp
+__pycache__/
+results.xml
+
+# PDK / tool caches (never commit)
+.ciel/
+*.vcd.gz

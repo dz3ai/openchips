@@ -1,0 +1,35 @@
+# SERV (award-winning bit-serial RISC-V) — LibreLane config for Phase 1A
+# Top: serv_rf_top (CPU + SRAM register file, ISC license)
+
+DESIGN_NAME: serv_rf_top
+# All 17 RTL files of the SERV core fileset (no RISCV_FORMAL define => no RVFI ports)
+VERILOG_FILES:
+  - dir::../serv/rtl/serv_bufreg.v
+  - dir::../serv/rtl/serv_bufreg2.v
+  - dir::../serv/rtl/serv_alu.v
+  - dir::../serv/rtl/serv_csr.v
+  - dir::../serv/rtl/serv_ctrl.v
+  - dir::../serv/rtl/serv_decode.v
+  - dir::../serv/rtl/serv_immdec.v
+  - dir::../serv/rtl/serv_mem_if.v
+  - dir::../serv/rtl/serv_rf_if.v
+  - dir::../serv/rtl/serv_rf_ram_if.v
+  - dir::../serv/rtl/serv_rf_ram.v
+  - dir::../serv/rtl/serv_state.v
+  - dir::../serv/rtl/serv_debug.v
+  - dir::../serv/rtl/serv_top.v
+  - dir::../serv/rtl/serv_rf_top.v
+  - dir::../serv/rtl/serv_aligner.v
+  - dir::../serv/rtl/serv_compdec.v
+
+CLOCK_PORT: clk
+
+# Technology-specific overrides
+pdk::ihp-sg13g2:
+  CLOCK_PERIOD: 20        # 50 MHz — relaxed for bit-serial core @ 130nm
+  FP_CORE_UTIL: 40
+  PL_TARGET_DENSITY: 0.45
+pdk::sky130*:
+  CLOCK_PERIOD: 30        # ~33 MHz
+  FP_CORE_UTIL: 40
+  PL_TARGET_DENSITY: 0.45
