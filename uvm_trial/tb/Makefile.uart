@@ -1,0 +1,21 @@
+# cocotb 2.x Makefile for uart_top on Verilator (Phase 2B).
+# LOOPBACK=1 (default): internal txd->rxd loop, test_uart_loopback.
+# LOOPBACK=0: external rxd bit-bang, test_uart_iobang.
+TOPLEVEL_LANG = verilog
+SIM = verilator
+
+LOOPBACK ?= 1
+
+VERILOG_SOURCES = ../dut/uart_tx.v ../dut/uart_rx.v uart_top.sv
+TOPLEVEL = uart_top
+ifeq ($(LOOPBACK),1)
+MODULE = test_uart_loopback
+COMPILE_ARGS += -GLOOPBACK=1
+else
+MODULE = test_uart_iobang
+COMPILE_ARGS += -GLOOPBACK=0
+endif
+
+EXTRA_ARGS = --timing -Wno-fatal
+
+include $(shell cocotb-config --makefiles)/Makefile.sim

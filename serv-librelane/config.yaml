@@ -30,6 +30,6 @@ pdk::ihp-sg13g2:
   FP_CORE_UTIL: 40
   PL_TARGET_DENSITY: 0.45
 pdk::sky130*:
-  CLOCK_PERIOD: 30        # ~33 MHz
+  CLOCK_PERIOD: 18        # 55.6 MHz — converged: 18ns WNS +0.67 / 15ns WNS -2.45 (ss_100C bound)
   FP_CORE_UTIL: 40
   PL_TARGET_DENSITY: 0.45
