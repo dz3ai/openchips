@@ -13,6 +13,12 @@ serv-librelane/runs/*/final/mag/
 serv-librelane/runs/*/final/mag_gds/
 serv-librelane/runs/*/final/pnl/
 
+# Phase 2B iteration runs 1-3: only metrics + flow.log committed by design
+# (full signoff views exist only for the converged run 4 — see README gotchas)
+serv-librelane/runs/serv-sky130-[123]/final/
+serv-librelane/runs/serv-sky130-[123]/error.log
+serv-librelane/runs/serv-sky130-[123]/warning.log
+
 # Logs / scratch
 nohup.out
 *.log.tmp
