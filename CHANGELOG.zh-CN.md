@@ -8,6 +8,21 @@
 
 ---
 
+## [1.2.0] — 2026-12-08
+
+### 新增
+- **Phase 2C 开源验证生态实测**（四项全部完成）：
+  - **形式验证**：`uvm_trial/formal/` — sby 0.71 + Yosys 0.71 + z3，sync_fifo 9 条性质全部由 k-induction 证明；mutant 验证（去写守卫/去读守卫两个变异体各被不同性质杀掉，证明性质集非空洞）。
+  - **覆盖率**：cocotb 2.x `COCOTB_USER_COVERAGE=1`（Verilator）— sync_fifo 98%、UART loopback 99%、UART io-bang 99%，TOTAL 99%（语句 100%）。
+  - **pyuvm 测试台**：`uvm_trial/pyuvm_tb/` — pyuvm 5.0 纯 Python 完整 UVM 组件模型（test→env→agent+scoreboard），3 条 sequence，132 写 + 132 读对拍参考模型 0 错误。
+  - **riscv-formal 验证 SERV**：`vendor/riscv-formal` @ 07f1eed（git-ignore），本地适配 `cores/serv/{serv_local.cfg, wrapper_serv.sv}` 重定向到上游 `serv_rf_top`（W=4），生成 43 个检查（solver bitwuzla）。
+- README / README.zh-CN：新增形式验证、覆盖率、pyuvm、riscv-formal 复现章节；踩坑新增 9–14（yosys 0.71 SVA 子集、PEP 668 pip、cocotb 覆盖率开关、build 目录冲突、pyuvm ConfigDB 被 run_test 清空、z3 对 SERV 深 BMC 不可行 → bitwuzla）。
+
+### 变更
+- `.gitignore`：新增 `vendor/riscv-formal/`（工具 clone，pin 版本号写入 README）。
+
+---
+
 ## [1.1.0] — 2026-12-07
 
 ### 新增

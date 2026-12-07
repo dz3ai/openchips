@@ -8,6 +8,21 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ---
 
+## [1.2.0] — 2026-12-08
+
+### Added
+- **Phase 2C: open-source verification ecosystem, all four tracks done**:
+  - **Formal verification**: `uvm_trial/formal/` — sby 0.71 + Yosys 0.71 + z3, all 9 sync_fifo properties proved by k-induction; mutant testing (write-guard-removed / read-guard-removed mutants each killed by a distinct property → suite is non-vacuous).
+  - **Coverage**: cocotb 2.x `COCOTB_USER_COVERAGE=1` on Verilator — sync_fifo 98%, UART loopback 99%, UART io-bang 99%, TOTAL 99% (100% statements).
+  - **pyuvm testbench**: `uvm_trial/pyuvm_tb/` — pyuvm 5.0 full UVM component model in pure Python (test→env→agent+scoreboard), 3 sequences, 132 writes + 132 reads checked against reference model, 0 errors.
+  - **riscv-formal on SERV**: `vendor/riscv-formal` @ 07f1eed (git-ignored), local adaptation `cores/serv/{serv_local.cfg, wrapper_serv.sv}` retargets it at upstream `serv_rf_top` (W=4); 43 checks generated (solver bitwuzla).
+- README / README.zh-CN: new Reproduce sections for formal, coverage, pyuvm, riscv-formal; gotchas 9–14 added (yosys 0.71 SVA subset, PEP 668 pip, cocotb coverage knob, shared build-dir collision, pyuvm ConfigDB wiped by run_test, z3 impractical for deep BMC on SERV → bitwuzla).
+
+### Changed
+- `.gitignore`: add `vendor/riscv-formal/` (tool clone; version pin documented in README).
+
+---
+
 ## [1.1.0] — 2026-12-07
 
 ### Added
