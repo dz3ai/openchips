@@ -1,0 +1,1 @@
+../sync_fifo_props.sv

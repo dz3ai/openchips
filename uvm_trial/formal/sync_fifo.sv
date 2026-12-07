@@ -1,0 +1,1 @@
+../dut/sync_fifo.sv

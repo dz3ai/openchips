@@ -1,0 +1,40 @@
+{
+  "format": "Yosys Witness Trace",
+  "generator": "smtbmc",
+  "clocks": [
+    {"path": ["\\clk"], "edge": "posedge", "offset": 0}
+  ],
+  "signals": [
+    {"path": ["\\clk"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\dut", "\\_witness_", "\\anyseq_auto_setundef_cc_552_execute_651"], "width": 8, "offset": 0, "init_only": false},
+    {"path": ["\\rd_en"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\rst_n"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\wr_data"], "width": 8, "offset": 0, "init_only": false},
+    {"path": ["\\wr_en"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\dut", "\\_witness_", "\\anyinit_procdff_376"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\_witness_", "\\anyinit_procdff_381"], "width": 4, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\_witness_", "\\anyinit_procdff_386"], "width": 4, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\_witness_", "\\anyinit_procdff_391"], "width": 5, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[0]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[10]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[11]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[12]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[13]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[14]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[15]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[1]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[2]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[3]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[4]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[5]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[6]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[7]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[8]"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\dut", "\\mem[9]"], "width": 8, "offset": 0, "init_only": true}
+  ],
+  "steps": [
+    {"bits": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000100000001000000010000000010000010111010001000010010001011000000000"},
+    {"bits": "01000000011010000000"},
+    {"bits": "00000000000000000000"}
+  ]
+}

@@ -1,0 +1,21 @@
+# Phase 2C — SymbiYosys project: sync_fifo empty/full safety properties
+# DUT under test: uvm_trial/dut/sync_fifo.sv (WIDTH=8, DEPTH=16)
+# Run:  sby -f sync_fifo.sby
+# NOTE: engine line pins solver z3 (sby defaults to yices, not installed here;
+#       first positional arg of the engine = yosys-smtbmc -s <solver>)
+# Docs: sby file format — https://symbiyosys.readthedocs.io
+
+[options]
+mode prove
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -formal -sv sync_fifo.sv sync_fifo_props.sv
+hierarchy -top sync_fifo_props
+prep -top sync_fifo_props
+
+[files]
+sync_fifo.sv
+sync_fifo_props.sv

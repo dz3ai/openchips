@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-07T22:51:40" hostname="danny-YO" package="mutant" id="0" name="default" tests="11" errors="0" failures="2" time="0" skipped="10">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="FAIL"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+<failure type="FAIL" message="Task returned status FAIL." />
+</testcase>
+<testcase classname="default" name="Property ASSERT in sync_fifo_props at sync_fifo_props.sv:106.13-106.77" time="0" type="ASSERT" location="sync_fifo_props.sv:106.13-106.77" id="a_empty_recovers">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in sync_fifo_props at sync_fifo_props.sv:88.5-88.63" time="0" type="ASSERT" location="sync_fifo_props.sv:88.5-88.63" id="a_full_empty_mutex">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in sync_fifo_props at sync_fifo_props.sv:108.13-108.74" time="0" type="ASSERT" location="sync_fifo_props.sv:108.13-108.74" id="a_full_recovers" tracefile="engine_0/trace.vcd">
+<failure type="ASSERT" message="Property ASSERT in sync_fifo_props at sync_fifo_props.sv:108.13-108.74 failed. Trace file: engine_0/trace.vcd" />
+</testcase>
+<testcase classname="default" name="Property ASSERT in sync_fifo_props at sync_fifo_props.sv:101.13-101.72" time="0" type="ASSERT" location="sync_fifo_props.sv:101.13-101.72" id="a_no_overflow">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in sync_fifo_props at sync_fifo_props.sv:104.13-104.75" time="0" type="ASSERT" location="sync_fifo_props.sv:104.13-104.75" id="a_no_underflow">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in sync_fifo_props at sync_fifo_props.sv:113.13-114.67" time="0" type="ASSERT" location="sync_fifo_props.sv:113.13-114.67" id="a_rd_data_holds">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in sync_fifo_props at sync_fifo_props.sv:89.5-89.61" time="0" type="ASSERT" location="sync_fifo_props.sv:89.5-89.61" id="a_reset_forces_empty">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in sync_fifo_props at sync_fifo_props.sv:90.5-90.62" time="0" type="ASSERT" location="sync_fifo_props.sv:90.5-90.62" id="a_reset_forces_not_full">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in sync_fifo_props at sync_fifo_props.sv:110.13-111.51" time="0" type="ASSERT" location="sync_fifo_props.sv:110.13-111.51" id="a_simul_rw_at_empty">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in sync_fifo_props at sync_fifo_props.sv:122.5-122.46" time="0" type="COVER" location="sync_fifo_props.sv:122.5-122.46" id="c_empty_reachable">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in sync_fifo_props at sync_fifo_props.sv:121.5-121.45" time="0" type="COVER" location="sync_fifo_props.sv:121.5-121.45" id="c_full_reachable">
+<skipped />
+</testcase>
+<system-out>SBY 22:51:40 [mutant] Removing directory '/home/danny/src/openchips/uvm_trial/formal/mutant/A/mutant'.
+SBY 22:51:40 [mutant] Copy '/home/danny/src/openchips/uvm_trial/formal/mutant/A/sync_fifo.sv' to '/home/danny/src/openchips/uvm_trial/formal/mutant/A/mutant/src/sync_fifo.sv'.
+SBY 22:51:40 [mutant] Copy '/home/danny/src/openchips/uvm_trial/formal/mutant/A/sync_fifo_props.sv' to '/home/danny/src/openchips/uvm_trial/formal/mutant/A/mutant/src/sync_fifo_props.sv'.
+SBY 22:51:40 [mutant] engine_0: smtbmc z3
+SBY 22:51:40 [mutant] base: starting process &quot;cd mutant/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 22:51:40 [mutant] base: Warning: Replacing memory \mem with list of registers. See sync_fifo.sv:40
+SBY 22:51:40 [mutant] base: finished (returncode=0)
+SBY 22:51:40 [mutant] prep: starting process &quot;cd mutant/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 22:51:40 [mutant] prep: finished (returncode=0)
+SBY 22:51:40 [mutant] smt2: starting process &quot;cd mutant/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 22:51:40 [mutant] smt2: finished (returncode=0)
+SBY 22:51:40 [mutant] engine_0.basecase: starting process &quot;cd mutant; yosys-smtbmc -s z3 --presat --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 22:51:40 [mutant] engine_0.induction: starting process &quot;cd mutant; yosys-smtbmc -s z3 --presat -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 22:51:40 [mutant] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 22:51:40 [mutant] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 22:51:40 [mutant] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 22:51:40 [mutant] engine_0.induction: ##   0:00:00  Trying induction in step 18..
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 22:51:40 [mutant] engine_0.induction: ##   0:00:00  Trying induction in step 17..
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  BMC failed!
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  Assert failed in sync_fifo_props: a_full_recovers
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 22:51:40 [mutant] engine_0.induction: ##   0:00:00  Trying induction in step 16..
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 22:51:40 [mutant] engine_0.induction: ##   0:00:00  Trying induction in step 15..
+SBY 22:51:40 [mutant] engine_0.basecase: ##   0:00:00  Status: failed
+SBY 22:51:40 [mutant] engine_0.induction: ##   0:00:00  Trying induction in step 14..
+SBY 22:51:40 [mutant] engine_0.basecase: finished (returncode=1)
+SBY 22:51:40 [mutant] engine_0.basecase: Status returned by engine for basecase: FAIL
+SBY 22:51:40 [mutant] engine_0.induction: terminating process
+SBY 22:51:40 [mutant] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 22:51:40 [mutant] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 22:51:40 [mutant] summary: engine_0 (smtbmc z3) returned FAIL for basecase
+SBY 22:51:40 [mutant] summary: counterexample trace [basecase]: mutant/engine_0/trace.vcd
+SBY 22:51:40 [mutant] summary:   failed assertion sync_fifo_props.a_full_recovers at sync_fifo_props.sv:108.13-108.74 step 2
+SBY 22:51:40 [mutant] DONE (FAIL, rc=2)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>
