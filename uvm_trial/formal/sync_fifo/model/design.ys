@@ -1,9 +1,0 @@
-# running in sync_fifo/src/
-read_verilog -formal -sv sync_fifo.sv sync_fifo_props.sv
-hierarchy -top sync_fifo_props
-prep -top sync_fifo_props
-
-hierarchy -smtcheck
-rename -witness
-write_jny -no-connections ../model/design.json
-write_rtlil ../model/design.il

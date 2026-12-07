@@ -28,3 +28,9 @@ results.xml
 # PDK / tool caches (never commit)
 .ciel/
 *.vcd.gz
+
+# SymbiYosys / cocotb work outputs (keep sources: .sby, *_props.sv)
+uvm_trial/formal/sync_fifo/
+uvm_trial/formal/mutant/
+uvm_trial/formal/*/engine_0/
+.coverage
