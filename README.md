@@ -17,7 +17,7 @@ Companion to the "Open Source Chips" research notes (2026-11 survey).
 | **Formal (SymbiYosys)** | Yosys 0.71 + sby 0.71 + z3: **9 properties proved** by k-induction on sync_fifo (no overflow/underflow, full/empty mutex, rw-at-empty, rd_data-hold + covers). Mutant testing: 2 injected bugs each killed by a distinct property → suite is non-vacuous. |
 | **Coverage (cocotb 2.x)** | `COCOTB_USER_COVERAGE=1` on Verilator: sync_fifo **98%**, UART loopback **99%**, UART io-bang **99%** → **TOTAL 99%** (100% statements; 4 partial branches are defensive guards that never fire). |
 | **pyuvm 5.0** | Full UVM component model in pure Python (test→env→agent+scoreboard, pull-mode driver, per-cycle monitor): 3 sequences (random / fill-to-full / drain), **132 writes + 132 reads checked against reference model, 0 errors**. |
-| **riscv-formal on SERV** | riscv-formal @ 07f1eed adapted to upstream `serv_rf_top` (W=4, `RISCV_FORMAL` RVFI): 43 checks generated, **REG/RVFI consistency + instruction checks with bitwuzla** (z3 is impractical here — see gotchas). |
+| **riscv-formal on SERV** | riscv-formal @ 07f1eed adapted to upstream `serv_rf_top` (W=4, `RISCV_FORMAL` RVFI): **43/43 checks PASS** (RVFI register consistency + 38 RV32I instruction checks + causal/unique/pc/liveness), full suite ~10 min with bitwuzla (z3 impractical). Mutant-validated: ALU off-by-one injected → `insn_add` check fails with counterexample. |
 | **Tapeout intel** | Tiny Tapeout open shuttles, pricing (tile €70, min 1-tile+PCB = €385), 2027 schedule incl. IHP return; wafer.space GF180MCU slot pricing ($2k/$4k/$7k per 1,000 dies). |
 
 Layout render (SERV, IHP SG13G2, 559×578 µm):

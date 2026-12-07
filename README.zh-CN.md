@@ -15,7 +15,7 @@
 | **形式验证（SymbiYosys）** | Yosys 0.71 + sby 0.71 + z3：sync_fifo **9 条性质全部由 k-induction 证明**（无溢出/下溢、full/empty 互斥、empty 时读写、rd_data 保持 + cover）。mutant 验证：注入 2 个 bug 各被不同性质杀掉 → 性质集非空洞。 |
 | **覆盖率（cocotb 2.x）** | `COCOTB_USER_COVERAGE=1` 跑 Verilator：sync_fifo **98%**、UART loopback **99%**、UART io-bang **99%** → **TOTAL 99%**（语句 100%；4 个 partial branch 全是永不触发的防御性守卫）。 |
 | **pyuvm 5.0** | 纯 Python 完整 UVM 组件模型（test→env→agent+scoreboard、pull 模式 driver、每拍 monitor）：3 条 sequence（随机/灌满/排空），**132 写 + 132 读对拍参考模型，0 错误**。 |
-| **riscv-formal 验证 SERV** | riscv-formal @ 07f1eed 适配上游 `serv_rf_top`（W=4，`RISCV_FORMAL` RVFI）：生成 43 个检查，**用 bitwuzla 跑 RVFI 一致性 + 指令检查**（z3 在此不可行——见踩坑）。 |
+| **riscv-formal 验证 SERV** | riscv-formal @ 07f1eed 适配上游 `serv_rf_top`（W=4，`RISCV_FORMAL` RVFI）：**43/43 检查全部 PASS**（RVFI 寄存器一致性 + 38 条 RV32I 指令检查 + causal/unique/pc/liveness），bitwuzla 全套约 10 分钟（z3 不可行）。mutant 验证：注入 ALU 差一错误 → `insn_add` 检查带反例 FAIL。 |
 | **流片情报** | Tiny Tapeout 开放班次与定价（tile €70，最小 1 tile+PCB = €385）、2027 排期（IHP 回归）；wafer.space GF180MCU 档位价格（$2k/$4k/$7k，各 1000 颗 die）。 |
 
 版图渲染（SERV，IHP SG13G2，559×578 µm）：

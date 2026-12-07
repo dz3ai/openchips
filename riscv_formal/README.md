@@ -30,10 +30,21 @@ cd serv_local && ./run_batch.sh               # ~2 h at -P2 on this class of mac
 
 ## Results (2026-12-08, bitwuzla 0.11.1, yosys 0.71)
 
+**43/43 checks PASS.** Full suite wall time ≈ 10 min (reg_ch0 5 min; the other
+42 in ~4 min at `-P2`).
+
 - `reg_ch0` (RVFI register consistency, BMC depth 41): **PASS in 5 min 02 s**.
   z3 could not finish the same check (>30 min stalled at step 40) —
   **always use bitwuzla here**.
-- Full 43-check batch: see main README results table (updated per run).
+- 4 consistency/control checks (unique, causal, pc_fwd, pc_bwd) + 38
+  instruction checks (RV32I: arithmetic, logic, branches, jumps, loads/stores)
+  + liveness: **all PASS**. Instruction checks run at step 40 only
+  (`-t 40:41`), ~7 s each.
+- **Mutant validation (non-vacuity)**: ALU off-by-one injected
+  (`result_add = i_rs1+add_b+add_cy_r + 1` in `serv_alu.v`), regenerated
+  checks against the mutant RTL → `insn_add_ch0` **FAILS** at step 40 with a
+  counterexample trace (`assert(spec_rd_wdata == rd_wdata)`,
+  rvfi_insn_check.sv:177). The instruction suite has teeth.
 
 ## Gotchas
 
