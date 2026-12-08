@@ -1,0 +1,4 @@
+create_power_domain PD_TOP -elements .
+set_isolation ISO_CORE -domain PD_TOP -applies_to outputs -clamp_value 0 -isolation_signal ISO_EN -isolation_sense high
+set_level_shifter LS_CORE -domain PD_TOP
+set_domain_voltage -domain PD_TOP -voltage 1.8

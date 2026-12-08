@@ -8,6 +8,22 @@
 
 ---
 
+## [1.3.0] — 2026-12-08
+
+### 新增
+- **Phase 2E 开源签核缺口评估**（`signoff_audit/`），在 sky130 上（SERV run 4 + 专项探针）实测四个缺口：
+  - **寄生提取 ✅（基本闭合）**：OpenRCX（`extract_parasitics`）跑 SERV run 4——7325 nets、100% wire 覆盖、耦合电容 56558/57014/57794（min/nom/max）、rsegs 31405/32339/41259、~0.9 s/corner、峰值 149 MiB；3 corner 用 `rules.openrcx.sky130A.{min,nom,max}.calibre`；SPEF→SDF→STA 链路完整。反证了「SPEF 大概率不处理耦合」的过时说法。精度对标 StarRC/QRC **不可评估**（本机无商用工具）。
+  - **CDC ❌（完全敞开）**：植入缺陷设计 `signoff_audit/cdc/cdc_sensitive.v`（3 个真实寄存级越域 + 2 个正确构造）。verilator `--lint-only -Wall` 与 yosys `check` 检出 **0/3**；cdc_snitch（BerkeleyLab Bedrock，最佳开源工具，自称 "crude WIP"）检出 **0/3** 且对正确的 gray-code 指针**误报**（→ BAD）。根因：其 CDC 分类需手工 `magic_cdc` 属性、从未设置 → 未规划越域默认落成 OKX。
+  - **UPF 低功耗 ❌（完全敞开）**：OpenROAD `read_upf` 可解析 domain/switch/isolation/LS/voltage；`write_upf` 对无 switch 的 UPF 能回写，但一旦含 power switch 即**段错误**（Signal 11，`UPFWriter::writePowerSwitchPortMap → dbMaster::getMaster`）；`assign_power_net`/`assign_ground_net` → `ODB-0329 group does not exist`；缺 IEEE 1801 supply 设施（issue #5617，仍 open）；未接入自动化 P&R。
+  - **动态 IR/EM ❌（敞开）**：OpenROAD `analyze_power_grid` 仅静态（run 4：VPWR worst 0.04%、VGND 0.02% @ nom，7.01 mW）；ToolLimitations 确认无 Voltus/RedHawk 对应物；动态签核只有商用 Cadence Voltus / Synopsys RedHawk-SC。已写入知识笔记。
+- `vendor/cdc_snitch/` — vendored BerkeleyLab/Bedrock `cdc_snitch.py` + `cdc_snitch_proc.ys`（BSD-3，未改动）含 ATTRIBUTION，供 2E CDC 探针使用。
+- README / README.zh-CN：新增「签核缺口（2E）」结果行；仓库结构补 `signoff_audit/` 与 `vendor/cdc_snitch/`。
+
+### 结论
+四个签核缺口里只有寄生提取有可用开源工具；CDC、UPF、动态 IR/EM 全敞开。SERV 级单时钟域设计开源流程 genuinely 够用（run 4 全绿签核）；多时钟域 / 多电压域 / 高翻转率设计必须商用签核。
+
+---
+
 ## [1.2.0] — 2026-12-08
 
 ### 新增

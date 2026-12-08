@@ -17,6 +17,7 @@
 | **pyuvm 5.0** | 纯 Python 完整 UVM 组件模型（test→env→agent+scoreboard、pull 模式 driver、每拍 monitor）：3 条 sequence（随机/灌满/排空），**132 写 + 132 读对拍参考模型，0 错误**。 |
 | **riscv-formal 验证 SERV** | riscv-formal @ 07f1eed 适配上游 `serv_rf_top`（W=4，`RISCV_FORMAL` RVFI）：**43/43 检查全部 PASS**（RVFI 寄存器一致性 + 38 条 RV32I 指令检查 + causal/unique/pc/liveness），bitwuzla 全套约 10 分钟（z3 不可行）。mutant 验证：注入 ALU 差一错误 → `insn_add` 检查带反例 FAIL。 |
 | **流片情报** | Tiny Tapeout 开放班次与定价（tile €70，最小 1 tile+PCB = €385）、2027 排期（IHP 回归）；wafer.space GF180MCU 档位价格（$2k/$4k/$7k，各 1000 颗 die）。 |
+| **签核缺口（2E）** | 在 sky130（SERV run 4 + 专项探针）实测 4 个签核缺口。**寄生提取 ✅** OpenRCX：7325 nets、100% wire 覆盖、5.6 万+ 耦合电容、3 corner、~0.9 s/corner（精度对标 StarRC 本地不可评估）。**CDC ❌** 植入缺陷设计：verilator/yosys 检出 0/3；cdc_snitch（最佳开源工具）0/3 且对正确 gray code 误报。**UPF ❌** `read_upf` 可解析，但 `write_upf` 遇任何 power switch 即段错误；`assign_power_net` → ODB-0329；缺 IEEE 1801 supply 设施（#5617）。**动态 IR/EM ❌** OpenROAD 仅静态（VPWR 0.04%）；动态需商用 Voltus/RedHawk。 |
 
 版图渲染（SERV，IHP SG13G2，559×578 µm）：
 
@@ -46,7 +47,9 @@
 │   ├── pyuvm_tb/          # pyuvm 5.0 UVM 风格测试台（纯 Python）
 │   └── fifo_uvm.vcd      # UVM 仿真波形
 ├── riscv_formal/          # riscv-formal 对上游 SERV 的适配（cfg/wrapper/批量脚本）
-└── vendor/uvm/            # UVM 2020-3.2 拼接源码 + Verilator DPI（Apache-2.0）
+├── signoff_audit/         # 2E 签核缺口探针：cdc/（植入缺陷设计 + 报告）、upf/（OpenROAD UPF 回写 + 段错误复现）、rcx/ + irdrop_em/（指向 run 4）
+├── vendor/uvm/            # UVM 2020-3.2 拼接源码 + Verilator DPI（Apache-2.0）
+└── vendor/cdc_snitch/     # vendored BerkeleyLab/Bedrock cdc_snitch（BSD-3），供 2E CDC 探针
 ```
 
 `vendor/riscv-formal/` 是工具 clone（pin @ `07f1eed`，已 git-ignore）；本地适配

@@ -19,6 +19,7 @@ Companion to the "Open Source Chips" research notes (2026-11 survey).
 | **pyuvm 5.0** | Full UVM component model in pure Python (test→env→agent+scoreboard, pull-mode driver, per-cycle monitor): 3 sequences (random / fill-to-full / drain), **132 writes + 132 reads checked against reference model, 0 errors**. |
 | **riscv-formal on SERV** | riscv-formal @ 07f1eed adapted to upstream `serv_rf_top` (W=4, `RISCV_FORMAL` RVFI): **43/43 checks PASS** (RVFI register consistency + 38 RV32I instruction checks + causal/unique/pc/liveness), full suite ~10 min with bitwuzla (z3 impractical). Mutant-validated: ALU off-by-one injected → `insn_add` check fails with counterexample. |
 | **Tapeout intel** | Tiny Tapeout open shuttles, pricing (tile €70, min 1-tile+PCB = €385), 2027 schedule incl. IHP return; wafer.space GF180MCU slot pricing ($2k/$4k/$7k per 1,000 dies). |
+| **Signoff gap (2E)** | Measured 4 signoff gaps on sky130 (SERV run 4 + probes). **Parasitic extraction ✅** OpenRCX: 7325 nets, 100% wire coverage, 56k+ coupling caps, 3 corners, ~0.9 s/corner (accuracy vs StarRC unevaluable locally). **CDC ❌** planted-defect design: verilator/yosys detect 0/3; cdc_snitch (best open tool) 0/3 + false-positives correct gray code. **UPF ❌** `read_upf` parses, but `write_upf` segfaults on any power switch; `assign_power_net` → ODB-0329; IEEE 1801 supply infra missing (#5617). **Dynamic IR/EM ❌** OpenROAD static-only (VPWR 0.04%); dynamic needs commercial Voltus/RedHawk. |
 
 Layout render (SERV, IHP SG13G2, 559×578 µm):
 
@@ -48,7 +49,9 @@ Layout render (SERV, IHP SG13G2, 559×578 µm):
 │   ├── pyuvm_tb/          # pyuvm 5.0 UVM-style testbench (pure Python)
 │   └── fifo_uvm.vcd      # UVM run waveform
 ├── riscv_formal/          # riscv-formal adaptation for upstream SERV (cfg/wrapper/batch runner)
-└── vendor/uvm/            # UVM 2020-3.2 concatenated sources + Verilator DPI (Apache-2.0)
+├── signoff_audit/         # 2E signoff-gap probes: cdc/ (planted-defect design + report), upf/ (OpenROAD UPF round-trip + segfault repro), rcx/ + irdrop_em/ (pointers into run 4)
+├── vendor/uvm/            # UVM 2020-3.2 concatenated sources + Verilator DPI (Apache-2.0)
+└── vendor/cdc_snitch/     # vendored BerkeleyLab/Bedrock cdc_snitch (BSD-3) for the 2E CDC probe
 ```
 
 `vendor/riscv-formal/` is a tool clone (pinned @ `07f1eed`, git-ignored); the

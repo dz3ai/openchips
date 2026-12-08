@@ -8,6 +8,22 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ---
 
+## [1.3.0] — 2026-12-08
+
+### Added
+- **Phase 2E: open-source signoff gap assessment** (`signoff_audit/`), four gaps measured on sky130 (SERV run 4 + dedicated probes):
+  - **Parasitic extraction ✅ (essentially closed)**: OpenRCX (`extract_parasitics`) on SERV run 4 — 7325 nets, 100% wire coverage, coupling caps 56558/57014/57794 (min/nom/max), rsegs 31405/32339/41259, ~0.9 s/corner, 149 MiB peak; 3 corners via `rules.openrcx.sky130A.{min,nom,max}.calibre`; SPEF→SDF→STA chain intact. Disproves the stale "SPEF unlikely to comprehend coupling" claim. Accuracy vs StarRC/QRC **unevaluable** (no commercial tooling locally).
+  - **CDC ❌ (fully open)**: planted-defect design `signoff_audit/cdc/cdc_sensitive.v` (3 real register-to-register crossings + 2 correct constructs). verilator `--lint-only -Wall` and yosys `check` detect **0/3**; cdc_snitch (BerkeleyLab Bedrock, best open tool, "crude WIP") detects **0/3** and **false-positives** the correct gray-coded pointer (→ BAD). Root cause: its CDC class needs a manual `magic_cdc` attribute, never set → unplanned crossings default to OKX.
+  - **UPF low-power ❌ (fully open)**: OpenROAD `read_upf` parses domain/switch/isolation/LS/voltage; `write_upf` round-trips a no-switch UPF, but **segfaults (Signal 11)** whenever a power switch is present (`UPFWriter::writePowerSwitchPortMap → dbMaster::getMaster`); `assign_power_net`/`assign_ground_net` → `ODB-0329 group does not exist`; IEEE 1801 supply infra missing (issue #5617, open); not wired into automated P&R.
+  - **Dynamic IR/EM ❌ (open)**: OpenROAD `analyze_power_grid` is static-only (run 4: VPWR worst 0.04%, VGND 0.02% @ nom, 7.01 mW); ToolLimitations confirms no Voltus/RedHawk counterpart; dynamic signoff exists only as proprietary Cadence Voltus / Synopsys RedHawk-SC. Recorded as a knowledge note.
+- `vendor/cdc_snitch/` — vendored BerkeleyLab/Bedrock `cdc_snitch.py` + `cdc_snitch_proc.ys` (BSD-3, unmodified) with ATTRIBUTION, used for the 2E CDC probe.
+- README / README.zh-CN: new "Signoff gap (2E)" Results row; repo-layout updated with `signoff_audit/` and `vendor/cdc_snitch/`.
+
+### Verdict
+Of the four signoff gaps only parasitic extraction has a usable open tool; CDC, UPF, and dynamic IR/EM are fully open. A SERV-class single-clock-domain design is genuinely served by the open flow (run 4 signs off all-green); multi-clock-domain / multi-voltage / high-toggle designs require commercial signoff.
+
+---
+
 ## [1.2.0] — 2026-12-08
 
 ### Added
