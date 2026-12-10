@@ -1,6 +1,6 @@
 // UART top for cocotb (Phase 2B). LOOPBACK=1 wires txd->rxd internally;
 // LOOPBACK=0 exposes rxd as a top-level input for bit-bang driving.
-module uart_top #(parameter LOOPBACK = 0) (
+module uart #(parameter LOOPBACK = 0) (
     input  wire       clk,
     input  wire       rst_n,
     input  wire [15:0] baud_div,

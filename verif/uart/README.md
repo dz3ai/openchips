@@ -2,7 +2,7 @@
 
 ## 概述
 
-8N1 UART（无校验位、1 停止位），发送器 uart_tx 与接收器 uart_rx 由顶层 `uart_top` 组合。波特率 = clk / baud_div。纯数字逻辑，单时钟域。Verilog-2001，无厂商原语。
+8N1 UART（无校验位、1 停止位），发送器 uart_tx 与接收器 uart_rx 由顶层 `uart`（原 uart_top，为避开 picker wrapper 命名冲突于 2026-12-11 更名） 组合。波特率 = clk / baud_div。纯数字逻辑，单时钟域。Verilog-2001，无厂商原语。
 
 ## 参数
 
