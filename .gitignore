@@ -44,3 +44,4 @@ verif/*/ut_project/dut/
 verif/*/ut_project/results/
 verif/*/ut_project/env/__pycache__/
 verif/*/guide_doc/
+verif/.ucagent/
