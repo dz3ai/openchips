@@ -37,3 +37,10 @@ uvm_trial/formal/*/engine_0/
 
 # Phase 2C: riscv-formal tool clone (pin: vendor/riscv-formal @ 07f1eed)
 vendor/riscv-formal/
+
+# UCAgent 工作区产物（保留规格/最终报告/handoff，忽略构建与运行时）
+verif/*/.ucagent/
+verif/*/ut_project/dut/
+verif/*/ut_project/results/
+verif/*/ut_project/env/__pycache__/
+verif/*/guide_doc/

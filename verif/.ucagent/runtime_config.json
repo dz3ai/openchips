@@ -1,0 +1,42 @@
+{
+    "schema_version": 1,
+    "DUT": "uart",
+    "OUT": "ut_project",
+    "ucagent_python_path": "/home/danny/.venvs/ucagent/lib/python3.12/site-packages",
+    "runtime_options": {
+        "required_mcp_tools": [],
+        "agent_mode": "single",
+        "workflow_handoff_enabled": false,
+        "ut_task": "",
+        "ut_task_stages": null,
+        "ut_case_followup": "none",
+        "ut_followup_cases": null,
+        "ut_document_mode": "provided",
+        "ut_documents": null,
+        "ut_rtl_dirs": null,
+        "ut_dut_package": null,
+        "ut_native_build_recipe": null,
+        "ut_run_seed": null,
+        "ut_workers": 1,
+        "ut_timeout": 1200,
+        "ut_reference_model": false,
+        "ut_mock_components": false,
+        "ut_line_coverage": true,
+        "ut_native_coverage_thresholds": "default",
+        "ut_human_env_spec_review": false,
+        "ut_human_env_review": false,
+        "ut_review_standalone": false,
+        "ut_review_session": false
+    },
+    "plugin_python_paths": [
+        "/home/danny/.venvs/ucagent/lib/python3.12/site-packages/ucagent/applications/ToffeeUT/src"
+    ],
+    "launch_context": {
+        "config_file": null,
+        "plugin_selectors": [
+            "/home/danny/.venvs/ucagent/lib/python3.12/site-packages/ucagent/applications/ToffeeUT/ucagent-plugin.toml"
+        ],
+        "plugin_workflow": "toffee-ut:ut",
+        "workflow_config_file": "/home/danny/.venvs/ucagent/lib/python3.12/site-packages/ucagent/applications/ToffeeUT/src/toffee_ut/workflows/ut.yaml"
+    }
+}
