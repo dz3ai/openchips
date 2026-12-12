@@ -41,7 +41,7 @@
 ## RX 行为规格
 
 1. **同步器**：rxd 经 2 级 FF 打拍（rxd_m→rxd_s），所有状态机只看 rxd_s。亚稳态窗口属物理层，RTL 仿真不建模、出域处置。
-2. **起始检测**：idle 态检测 rxd_s 下降沿，先计 half（baud_div/2）到起始位中点确认仍为 0（实现即进入数据采样计数）。
+2. **起始检测**：idle 态采样到 rxd_s 为**低电平**即进入起始位中点计数（电平检测；对真实下降沿等效，1 拍毛刺由中点复核拒绝——中点处 rxd_s 仍为低才进入数据采样，否则回到 idle）。实现见 uart_rx.v st==0 → st==1（"wait for falling edge" 的源码注释为历史措辞，行为以本条为准）。
 3. **采样点**：起始位中点后每 full baud_div 采一位，共 8 位 LSB first；再计到停止位中点检查 rxd_s==1。
 4. **rx_done / rx_err**：停止位检查通过 → rx_done 单拍脉冲 + rx_data 更新；停止位为 0 → rx_err 单拍脉冲，rx_data 不保证。
 5. busy 期间新起始沿被自然忽略（状态机非 idle）。
